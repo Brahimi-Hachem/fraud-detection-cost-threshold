@@ -1,0 +1,12 @@
+# Business cost assumptions. PLACEHOLDER values set by the owner.
+# Missed fraud (FN) costs that transaction's Amount. Dataset currency is not stated; treated as EUR.
+# False alarm (FP) costs review_eur + p_churn * client_value_eur.
+[false_alarm]
+review_eur = 10.0         # analyst review time per alert
+p_churn = 0.02            # probability a false alarm loses the client
+client_value_eur = 500.0  # value of that client
+
+# Earlier fixed-cost reference, used only to compare thresholds.
+[reference_fixed]
+cost_fn = 100.0
+cost_fp = 5.0

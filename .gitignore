@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.env.*
+mlruns/
+data/*
+!data/.gitkeep
+!data/README.md
+!data/download_data.py

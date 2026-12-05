@@ -1,6 +1,6 @@
 # fraud-detection-cost-threshold
 
-[![CI](https://github.com/OWNER/fraud-detection-cost-threshold/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/fraud-detection-cost-threshold/actions)
+[![CI](https://github.com/Brahimi-Hachem/fraud-detection-cost-threshold/actions/workflows/ci.yml/badge.svg)](https://github.com/Brahimi-Hachem/fraud-detection-cost-threshold/actions)
 
 Imbalanced fraud classifier whose decision threshold comes from a business cost matrix, not from 0.5.
 Re-implemented on public data (ULB credit-card transactions). Not based on, and unrelated to, any employer data.

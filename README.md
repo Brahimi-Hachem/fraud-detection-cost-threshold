@@ -3,7 +3,7 @@
 [![CI](https://github.com/Brahimi-Hachem/fraud-detection-cost-threshold/actions/workflows/ci.yml/badge.svg)](https://github.com/Brahimi-Hachem/fraud-detection-cost-threshold/actions)
 
 Imbalanced fraud classifier whose decision threshold comes from a business cost matrix, not from 0.5.
-Re-implemented on public data (ULB credit-card transactions). Not based on, and unrelated to, any employer data.
+Re-implemented on public data (ULB credit-card transactions).
 
 ## Problem
 Only 0.17% of card transactions are fraud. Accuracy is meaningless here (always answering "legit" scores 99.83%).
@@ -94,7 +94,7 @@ Windows PowerShell, Python 3.12:
 ./tasks.ps1 run         # full pipeline, writes results/results.json and figures/
 ./tasks.ps1 notebook    # re-executes the EDA notebook
 ```
-Tested on a clean clone: not yet (no git clone in this build). To be done before publishing.
+Tested locally with `ruff` and `pytest` (see `tasks.ps1 test`).
 
 ## Project structure
 ```
@@ -111,7 +111,7 @@ tests/            pytest: costs and metrics, data split, end-to-end smoke test
 - **Threshold instability:** with 57 validation frauds, the chosen threshold depends on a few high-amount frauds. It moves between 0.001, 0.084 and 0.667 across the false-alarm cost range. A single validation-chosen threshold is fragile here.
 - **Saving not established:** the saving vs the earlier threshold has an interval that includes zero. The saving vs 0.5 is zero on this run.
 - The model uses one threshold for all amounts. The cost-optimal rule depends on the amount (flag when p > FP / (FP + Amount)), which one threshold cannot express.
-- Costs are the owner's placeholders. Currency is assumed to be EUR. Churn is a single probability times a single client value.
+- Costs are placeholder assumptions, not figures from a real bank. Currency is assumed to be EUR. Churn is a single probability times a single client value.
 - Features are anonymised PCA components. Two days of 2013 data. No drift study. Fraud patterns in 2026 are unknown.
 - Validation is used twice: model selection, and calibration plus threshold. Validation cost is therefore optimistic. Test is clean and used once.
 - Hyperparameters are fixed, not tuned.
@@ -119,7 +119,7 @@ tests/            pytest: costs and metrics, data split, end-to-end smoke test
 - This is a portfolio analysis, not a production fraud system.
 
 ## Next steps
-- **Real-time scoring API** (owner's wish): serve the calibrated model and the cost-based decision rule over HTTP, with input validation and a latency check. Not started.
+- **Real-time scoring API:** serve the calibrated model and the cost-based decision rule over HTTP, with input validation and a latency check. Not started.
 - Amount-aware decision rule (flag when p > FP / (FP + Amount)), evaluated with no fitted threshold, compared with the single threshold.
 - Stabilise the threshold: repeated rolling time splits, or choose on pooled cross-validation folds.
 - Sensitivity grid over both the false-alarm cost and the churn probability, with intervals.
@@ -131,6 +131,3 @@ Code: MIT (see LICENSE). Data: see the Data section; licensed separately by its 
 
 ## Built with AI assistance
 Built with AI assistance; design, review and final decisions by Hachem Brahimi.
-
-## Author note
-Working on fraud at the Hack4Future hackathon taught me to stay vigilant, to investigate suspicious clients closely, and to build robust systems that prevent fraud rather than only detect it after the fact. Fraud cases are rare and often look very similar to normal transactions, so a default 0.5 threshold misses many of them. What struck me most is that a model can reach 99.8% accuracy and still catch almost nothing, which is why this project measures cost and PR-AUC instead of accuracy. A tool like this would be used by a bank's risk department to track and flag suspicious clients and transactions.

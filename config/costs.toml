@@ -1,4 +1,4 @@
-# Business cost assumptions. PLACEHOLDER values set by the owner.
+# Business cost assumptions. Placeholder assumptions, not figures from a real bank.
 # Missed fraud (FN) costs that transaction's Amount. Dataset currency is not stated; treated as EUR.
 # False alarm (FP) costs review_eur + p_churn * client_value_eur.
 [false_alarm]

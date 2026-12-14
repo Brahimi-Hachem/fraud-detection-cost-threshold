@@ -24,7 +24,7 @@ The threshold is chosen on validation from that cost model, then tested once on 
 3. **Imbalance handling, compared on the same splits:** none, class weights (`balanced`), random undersampling of legit rows to 10x the frauds (train only).
 4. **Selection:** best validation PR-AUC. Test is not used for any choice.
 5. **Calibration:** isotonic regression fitted on validation probabilities (Brier score before and after).
-6. **Cost model (CEO assumptions, `config/costs.toml`):**
+6. **Cost model (assumed costs, `config/costs.toml`):**
    - Missed fraud (FN) costs the transaction's **Amount**.
    - False alarm (FP) costs **review_eur + p_churn x client_value_eur** = 10 + 0.02 x 500 = **20 EUR**. The 10 EUR is analyst review time; the churn term is the probability the false alarm loses the client, times that client's value.
    - Cost per transaction = (sum of missed-fraud amounts + FP count x 20) / number of transactions.

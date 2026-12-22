@@ -49,7 +49,7 @@ Model comparison (test set, 75 frauds):
 | Logistic regression | none | 0.620 | 0.684 | 0.972 | 0.49 |
 | LightGBM | none | 0.128 | 0.205 | 0.792 | 0.00 |
 
-Selected model, test PR-AUC 0.800, 95% bootstrap interval [0.690, 0.868].
+Selected model, test PR-AUC 0.800 on raw scores, as in the table. The 95% bootstrap interval [0.690, 0.868] was computed on the calibrated scores, so it is not the interval of exactly that 0.800. Calibration ties many scores together, which can change PR-AUC, and `results.json` does not record the calibrated value.
 
 Threshold and cost on test (calibrated selected model; cost in EUR; FA = false alarm):
 
@@ -112,6 +112,7 @@ tests/            pytest: costs and metrics, data split, end-to-end smoke test
 - **Saving not established:** the saving vs the earlier threshold has an interval that includes zero. The saving vs 0.5 is zero on this run.
 - The model uses one threshold for all amounts. The cost-optimal rule depends on the amount (flag when p > FP / (FP + Amount)), which one threshold cannot express.
 - Costs are placeholder assumptions, not figures from a real bank. Currency is assumed to be EUR. Churn is a single probability times a single client value.
+- A caught fraud costs nothing in this model: the review cost is charged to false alarms only, so the work of reviewing true alerts is not counted.
 - Features are anonymised PCA components. Two days of 2013 data. No drift study. Fraud patterns in 2026 are unknown.
 - Validation is used twice: model selection, and calibration plus threshold. Validation cost is therefore optimistic. Test is clean and used once.
 - Hyperparameters are fixed, not tuned.
